@@ -1,0 +1,1469 @@
+<html lang="ar" dir="rtl"><head></head><body><div id="in-page-channel-node-id" data-channel-name="in_page_channel_tqmieZ"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE EGEL SCRIPT</title>
+    <meta property="og:title" content="LAFASOO SCRIPT">
+    <meta property="og:description" content="THE EGEL SCRIPT - منصة لسكربت التفاحة">
+    <meta property="og:image" content="https://i.ibb.co/0jxkdZ2b/download-3.jpg">
+    <meta property="og:image:width" content="640">
+    <meta property="og:image:height" content="640">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1120, #1a2439);
+            color: #f1f5f9;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* شاشة البداية */
+        .splash-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a1120, #1a2439);
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        .splash-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .logo-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f97316;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .text-animation {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #f97316, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+            letter-spacing: 2px;
+        }
+
+        /* صفحة تسجيل الدخول */
+        .login-container {
+            display: none;
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(30, 41, 59, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            border: 1px solid #334155;
+        }
+
+        .profile-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 15px;
+            border: 3px solid #f97316;
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+        }
+
+        .profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .app-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #f97316, #fbbf24);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1rem;
+            color: #cbd5e1;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            background: #1e293b;
+            color: #f1f5f9;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #f97316;
+            box-shadow: 0 0 8px rgba(249, 115, 22, 0.3);
+        }
+
+        .error-message {
+            color: #ef4444;
+            margin-top: 6px;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .hint-message {
+            color: #94a3b8;
+            margin-top: 6px;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .promo-section {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+            font-weight: bold;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(249, 115, 22, 0.6);
+        }
+
+        .copy-btn:active {
+            transform: translateY(1px);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 100;
+        }
+
+        .language-switch {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            gap: 12px;
+        }
+
+        .lang-btn {
+            background: #334155;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #f97316;
+            color: white;
+        }
+
+        /* البار السفلي */
+        .footer-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.97);
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            border-top: 2px solid #334155;
+            z-index: 50;
+            height: 70px;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            min-width: 70px;
+        }
+
+        .social-link:hover {
+            color: #f97316;
+            transform: translateY(-2px);
+        }
+
+        .social-link i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .promo-code {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(249, 115, 22, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* عنصر عرض الدولة الجديد */
+        .country-display {
+            background: rgba(30, 41, 59, 0.8);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #475569;
+            color: #cbd5e1;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .country-display.loading {
+            opacity: 0.6;
+        }
+
+        .country-display.error {
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        /* صفحة معلومات المستخدم */
+        .user-info-container {
+            display: none;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(30, 41, 59, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+        }
+
+        .info-message {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 10px;
+            border-left: 4px solid #f97316;
+        }
+
+        .highlight {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .platforms {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .platform {
+            background: #334155;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 160px;
+            border: 2px solid transparent;
+        }
+
+        .platform:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .platform.selected {
+            border-color: #f97316;
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .platform i {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            color: #f97316;
+        }
+
+        .platform h3 {
+            font-size: 1.3rem;
+        }
+
+        .enter-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+            margin-top: 15px;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(249, 115, 22, 0.6);
+        }
+
+        .enter-btn:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* صفحة اللعبة */
+        .game-container {
+            display: none;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 15px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: rgba(30, 41, 59, 0.95);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            color: #f97316;
+            font-weight: bold;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-id, .user-badge {
+            background: #334155;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* لوحة اللعبة */
+        .game-board {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+
+        .game-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .multiplier {
+            width: 80px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fbbf24;
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+        }
+
+        .circles-container {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 2px solid #475569;
+        }
+
+        .circle.wood {
+            background-image: url("https://i.ibb.co/s9t1MVxZ/WSn.webp");
+        }
+
+        .circle.apple {
+            background-image: url("https://i.ibb.co/chXNPdbM/H3D.webp");
+        }
+
+        .circle.fade {
+            opacity: 0.3;
+        }
+
+        /* أزرار التحكم */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .control-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 120px;
+        }
+
+        .show-apple {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .reset-server {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .control-btn i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* شاشة التحميل */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 17, 32, 0.97);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            display: none;
+        }
+
+        .loading-text {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #f97316;
+            padding: 0 20px;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 6px solid rgba(249, 115, 22, 0.3);
+            border-top: 6px solid #f97316;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(249, 115, 22, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* التأثيرات */
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .text-animation { font-size: 2rem; }
+            .profile-circle { width: 100px; height: 100px; }
+            .app-title { font-size: 1.7rem; }
+            .platforms { flex-direction: column; align-items: center; }
+            .platform { width: 100%; max-width: 250px; }
+            .game-header { flex-direction: column; gap: 10px; }
+            .circle { width: 50px; height: 50px; }
+            .multiplier { font-size: 1.3rem; width: 65px; }
+            .footer-bar { gap: 15px; padding: 10px; height: 60px; }
+            .social-link { min-width: 60px; font-size: 0.75rem; }
+            .social-link i { font-size: 1.3rem; }
+            .promo-code { font-size: 0.8rem; padding: 6px 12px; }
+            .country-display { font-size: 0.75rem; padding: 6px 12px; min-width: 100px; }
+            .control-btn { padding: 10px 20px; min-width: 100px; font-size: 0.9rem; }
+            .loading-text { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .login-container, .user-info-container { padding: 20px; margin: 15px; }
+            .text-animation { font-size: 1.7rem; }
+            .circle { width: 40px; height: 40px; }
+            .multiplier { font-size: 1.1rem; width: 55px; }
+            .footer-bar { gap: 10px; }
+            .social-link span { display: none; }
+            .social-link i { margin-bottom: 0; }
+            .promo-code { font-size: 0.75rem; }
+            .country-display { font-size: 0.7rem; padding: 5px 10px; min-width: 80px; }
+            .loading-text { font-size: 1.3rem; }
+            .hint-message { font-size: 0.75rem; }
+        }
+    </style>
+<style>@keyframes slide-in-one-tap {
+  from {
+    transform: translateY(80px);
+  }
+  to {
+    transform: translateY(0px);
+  }
+}
+
+.trust-hide-gracefully {
+  opacity: 0;
+}
+
+.trust-wallet-one-tap .hidden {
+    display: none;
+  }
+
+.trust-wallet-one-tap .semibold {
+    font-weight: 500;
+  }
+
+.trust-wallet-one-tap .binance-plex {
+    font-family: 'Binance';
+  }
+
+.trust-wallet-one-tap .rounded-full {
+    border-radius: 50%;
+  }
+
+.trust-wallet-one-tap .flex {
+    display: flex;
+  }
+
+.trust-wallet-one-tap .flex-col {
+    flex-direction: column;
+  }
+
+.trust-wallet-one-tap .items-center {
+    align-items: center;
+  }
+
+.trust-wallet-one-tap .space-between {
+    justify-content: space-between;
+  }
+
+.trust-wallet-one-tap .justify-center {
+    justify-content: center;
+  }
+
+.trust-wallet-one-tap .w-full {
+    width: 100%;
+  }
+
+.trust-wallet-one-tap .box {
+    transition: all 0.5s cubic-bezier(0, 0, 0, 1.43);
+    animation: slide-in-one-tap 0.5s cubic-bezier(0, 0, 0, 1.43);
+    width: 384px;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.25);
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    z-index: 1020;
+  }
+
+.trust-wallet-one-tap .header {
+    gap: 15px;
+    border-bottom: 1px solid #e6e6e6;
+    padding: 10px 18px;
+  }
+
+.trust-wallet-one-tap .header .left-items {
+      gap: 15px;
+    }
+
+.trust-wallet-one-tap .header .title {
+      color: #1e2329;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 28px;
+    }
+
+.trust-wallet-one-tap .header .subtitle {
+      color: #474d57;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+.trust-wallet-one-tap .header .close {
+      color: #1e2329;
+      cursor: pointer;
+    }
+
+.trust-wallet-one-tap .body {
+    padding: 9px 18px;
+    gap: 10px;
+  }
+
+.trust-wallet-one-tap .body .right-items {
+      gap: 10px;
+      width: 100%;
+    }
+
+.trust-wallet-one-tap .body .right-items .wallet-title {
+        color: #1e2329;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 20px;
+      }
+
+.trust-wallet-one-tap .body .right-items .wallet-subtitle {
+        color: #474d57;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+.trust-wallet-one-tap .connect-indicator {
+    gap: 15px;
+    padding: 8px 0;
+  }
+
+.trust-wallet-one-tap .connect-indicator .flow-icon {
+      color: #474d57;
+    }
+
+.trust-wallet-one-tap .loading-color {
+    color: #fff;
+  }
+
+.trust-wallet-one-tap .button {
+    border-radius: 50px;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    background-color: rgb(5, 0, 255);
+    border-color: rgb(229, 231, 235);
+    cursor: pointer;
+    text-align: center;
+    height: 45px;
+  }
+
+.trust-wallet-one-tap .button .button-text {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+
+.trust-wallet-one-tap .footer {
+    margin: 20px 30px;
+  }
+
+.trust-wallet-one-tap .check-icon {
+    color: #fff;
+  }
+
+@font-face {
+  font-family: 'Binance';
+  src: url(chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/fonts/BinancePlex-Regular.otf) format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Binance';
+  src: url(chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/fonts/BinancePlex-Medium.otf) format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Binance';
+  src: url(chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/fonts/BinancePlex-SemiBold.otf) format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL2FwcC9zcmMvb25lVGFwL3N0eWxlLmNzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFO0lBQ0UsMkJBQTJCO0VBQzdCO0VBQ0E7SUFDRSwwQkFBMEI7RUFDNUI7QUFDRjs7QUFFQTtFQUNFLFVBQVU7QUFDWjs7QUFHRTtJQUNFLGFBQWE7RUFDZjs7QUFFQTtJQUNFLGdCQUFnQjtFQUNsQjs7QUFFQTtJQUNFLHNCQUFzQjtFQUN4Qjs7QUFFQTtJQUNFLGtCQUFrQjtFQUNwQjs7QUFFQTtJQUNFLGFBQWE7RUFDZjs7QUFFQTtJQUNFLHNCQUFzQjtFQUN4Qjs7QUFFQTtJQUNFLG1CQUFtQjtFQUNyQjs7QUFFQTtJQUNFLDhCQUE4QjtFQUNoQzs7QUFFQTtJQUNFLHVCQUF1QjtFQUN6Qjs7QUFFQTtJQUNFLFdBQVc7RUFDYjs7QUFFQTtJQUNFLGdEQUFnRDtJQUNoRCw0REFBNEQ7SUFDNUQsWUFBWTtJQUNaLG1CQUFtQjtJQUNuQixnQkFBZ0I7SUFDaEIsK0NBQStDO0lBQy9DLGVBQWU7SUFDZixXQUFXO0lBQ1gsWUFBWTtJQUNaLGFBQWE7RUFDZjs7QUFFQTtJQUNFLFNBQVM7SUFDVCxnQ0FBZ0M7SUFDaEMsa0JBQWtCO0VBdUJwQjs7QUFyQkU7TUFDRSxTQUFTO0lBQ1g7O0FBRUE7TUFDRSxjQUFjO01BQ2QsZUFBZTtNQUNmLGdCQUFnQjtNQUNoQixpQkFBaUI7SUFDbkI7O0FBRUE7TUFDRSxjQUFjO01BQ2QsZUFBZTtNQUNmLGlCQUFpQjtJQUNuQjs7QUFFQTtNQUNFLGNBQWM7TUFDZCxlQUFlO0lBQ2pCOztBQUdGO0lBQ0UsaUJBQWlCO0lBQ2pCLFNBQVM7RUFtQlg7O0FBakJFO01BQ0UsU0FBUztNQUNULFdBQVc7SUFjYjs7QUFaRTtRQUNFLGNBQWM7UUFDZCxlQUFlO1FBQ2YsZ0JBQWdCO1FBQ2hCLGlCQUFpQjtNQUNuQjs7QUFFQTtRQUNFLGNBQWM7UUFDZCxlQUFlO1FBQ2YsaUJBQWlCO01BQ25COztBQUlKO0lBQ0UsU0FBUztJQUNULGNBQWM7RUFLaEI7O0FBSEU7TUFDRSxjQUFjO0lBQ2hCOztBQUdGO0lBQ0UsV0FBVztFQUNiOztBQUVBO0lBQ0UsbUJBQW1CO0lBQ25CLDhCQUE4QjtJQUM5QixtQkFBbUI7SUFDbkIsZ0NBQWdDO0lBQ2hDLGdDQUFnQztJQUNoQyxlQUFlO0lBQ2Ysa0JBQWtCO0lBQ2xCLFlBQVk7RUFRZDs7QUFORTtNQUNFLFdBQVc7TUFDWCxlQUFlO01BQ2YsZ0JBQWdCO01BQ2hCLGlCQUFpQjtJQUNuQjs7QUFHRjtJQUNFLGlCQUFpQjtFQUNuQjs7QUFFQTtJQUNFLFdBQVc7RUFDYjs7QUFHRjtFQUNFLHNCQUFzQjtFQUN0QiwrREFBMEU7RUFDMUUsZ0JBQWdCO0VBQ2hCLGtCQUFrQjtBQUNwQjs7QUFFQTtFQUNFLHNCQUFzQjtFQUN0QiwrREFBeUU7RUFDekUsZ0JBQWdCO0VBQ2hCLGtCQUFrQjtBQUNwQjs7QUFFQTtFQUNFLHNCQUFzQjtFQUN0QiwrREFBMkU7RUFDM0UsZ0JBQWdCO0VBQ2hCLGtCQUFrQjtBQUNwQiIsInNvdXJjZXNDb250ZW50IjpbIkBrZXlmcmFtZXMgc2xpZGUtaW4tb25lLXRhcCB7XG4gIGZyb20ge1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSg4MHB4KTtcbiAgfVxuICB0byB7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDBweCk7XG4gIH1cbn1cblxuLnRydXN0LWhpZGUtZ3JhY2VmdWxseSB7XG4gIG9wYWNpdHk6IDA7XG59XG5cbi50cnVzdC13YWxsZXQtb25lLXRhcCB7XG4gIC5oaWRkZW4ge1xuICAgIGRpc3BsYXk6IG5vbmU7XG4gIH1cblxuICAuc2VtaWJvbGQge1xuICAgIGZvbnQtd2VpZ2h0OiA1MDA7XG4gIH1cblxuICAuYmluYW5jZS1wbGV4IHtcbiAgICBmb250LWZhbWlseTogJ0JpbmFuY2UnO1xuICB9XG5cbiAgLnJvdW5kZWQtZnVsbCB7XG4gICAgYm9yZGVyLXJhZGl1czogNTAlO1xuICB9XG5cbiAgLmZsZXgge1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gIH1cblxuICAuZmxleC1jb2wge1xuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIH1cblxuICAuaXRlbXMtY2VudGVyIHtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICB9XG5cbiAgLnNwYWNlLWJldHdlZW4ge1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgfVxuXG4gIC5qdXN0aWZ5LWNlbnRlciB7XG4gICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gIH1cblxuICAudy1mdWxsIHtcbiAgICB3aWR0aDogMTAwJTtcbiAgfVxuXG4gIC5ib3gge1xuICAgIHRyYW5zaXRpb246IGFsbCAwLjVzIGN1YmljLWJlemllcigwLCAwLCAwLCAxLjQzKTtcbiAgICBhbmltYXRpb246IHNsaWRlLWluLW9uZS10YXAgMC41cyBjdWJpYy1iZXppZXIoMCwgMCwgMCwgMS40Myk7XG4gICAgd2lkdGg6IDM4NHB4O1xuICAgIGJvcmRlci1yYWRpdXM6IDE1cHg7XG4gICAgYmFja2dyb3VuZDogI2ZmZjtcbiAgICBib3gtc2hhZG93OiAwcHggMnB4IDRweCAwcHggcmdiYSgwLCAwLCAwLCAwLjI1KTtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgcmlnaHQ6IDMwcHg7XG4gICAgYm90dG9tOiAzMHB4O1xuICAgIHotaW5kZXg6IDEwMjA7XG4gIH1cblxuICAuaGVhZGVyIHtcbiAgICBnYXA6IDE1cHg7XG4gICAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICNlNmU2ZTY7XG4gICAgcGFkZGluZzogMTBweCAxOHB4O1xuXG4gICAgLmxlZnQtaXRlbXMge1xuICAgICAgZ2FwOiAxNXB4O1xuICAgIH1cblxuICAgIC50aXRsZSB7XG4gICAgICBjb2xvcjogIzFlMjMyOTtcbiAgICAgIGZvbnQtc2l6ZTogMThweDtcbiAgICAgIGZvbnQtd2VpZ2h0OiA2MDA7XG4gICAgICBsaW5lLWhlaWdodDogMjhweDtcbiAgICB9XG5cbiAgICAuc3VidGl0bGUge1xuICAgICAgY29sb3I6ICM0NzRkNTc7XG4gICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICBsaW5lLWhlaWdodDogMjBweDtcbiAgICB9XG5cbiAgICAuY2xvc2Uge1xuICAgICAgY29sb3I6ICMxZTIzMjk7XG4gICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgfVxuICB9XG5cbiAgLmJvZHkge1xuICAgIHBhZGRpbmc6IDlweCAxOHB4O1xuICAgIGdhcDogMTBweDtcblxuICAgIC5yaWdodC1pdGVtcyB7XG4gICAgICBnYXA6IDEwcHg7XG4gICAgICB3aWR0aDogMTAwJTtcblxuICAgICAgLndhbGxldC10aXRsZSB7XG4gICAgICAgIGNvbG9yOiAjMWUyMzI5O1xuICAgICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICAgIGZvbnQtd2VpZ2h0OiA2MDA7XG4gICAgICAgIGxpbmUtaGVpZ2h0OiAyMHB4O1xuICAgICAgfVxuXG4gICAgICAud2FsbGV0LXN1YnRpdGxlIHtcbiAgICAgICAgY29sb3I6ICM0NzRkNTc7XG4gICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgbGluZS1oZWlnaHQ6IDIwcHg7XG4gICAgICB9XG4gICAgfVxuICB9XG5cbiAgLmNvbm5lY3QtaW5kaWNhdG9yIHtcbiAgICBnYXA6IDE1cHg7XG4gICAgcGFkZGluZzogOHB4IDA7XG5cbiAgICAuZmxvdy1pY29uIHtcbiAgICAgIGNvbG9yOiAjNDc0ZDU3O1xuICAgIH1cbiAgfVxuXG4gIC5sb2FkaW5nLWNvbG9yIHtcbiAgICBjb2xvcjogI2ZmZjtcbiAgfVxuXG4gIC5idXR0b24ge1xuICAgIGJvcmRlci1yYWRpdXM6IDUwcHg7XG4gICAgb3V0bGluZTogMnB4IHNvbGlkIHRyYW5zcGFyZW50O1xuICAgIG91dGxpbmUtb2Zmc2V0OiAycHg7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogcmdiKDUsIDAsIDI1NSk7XG4gICAgYm9yZGVyLWNvbG9yOiByZ2IoMjI5LCAyMzEsIDIzNSk7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgICBoZWlnaHQ6IDQ1cHg7XG5cbiAgICAuYnV0dG9uLXRleHQge1xuICAgICAgY29sb3I6ICNmZmY7XG4gICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICBmb250LXdlaWdodDogNjAwO1xuICAgICAgbGluZS1oZWlnaHQ6IDIwcHg7XG4gICAgfVxuICB9XG5cbiAgLmZvb3RlciB7XG4gICAgbWFyZ2luOiAyMHB4IDMwcHg7XG4gIH1cblxuICAuY2hlY2staWNvbiB7XG4gICAgY29sb3I6ICNmZmY7XG4gIH1cbn1cblxuQGZvbnQtZmFjZSB7XG4gIGZvbnQtZmFtaWx5OiAnQmluYW5jZSc7XG4gIHNyYzogdXJsKCcuL2ZvbnRzL2JpbmFuY2VQbGV4L0JpbmFuY2VQbGV4LVJlZ3VsYXIub3RmJykgZm9ybWF0KCdvcGVudHlwZScpO1xuICBmb250LXdlaWdodDogNDAwO1xuICBmb250LXN0eWxlOiBub3JtYWw7XG59XG5cbkBmb250LWZhY2Uge1xuICBmb250LWZhbWlseTogJ0JpbmFuY2UnO1xuICBzcmM6IHVybCgnLi9mb250cy9iaW5hbmNlUGxleC9CaW5hbmNlUGxleC1NZWRpdW0ub3RmJykgZm9ybWF0KCdvcGVudHlwZScpO1xuICBmb250LXdlaWdodDogNTAwO1xuICBmb250LXN0eWxlOiBub3JtYWw7XG59XG5cbkBmb250LWZhY2Uge1xuICBmb250LWZhbWlseTogJ0JpbmFuY2UnO1xuICBzcmM6IHVybCgnLi9mb250cy9iaW5hbmNlUGxleC9CaW5hbmNlUGxleC1TZW1pQm9sZC5vdGYnKSBmb3JtYXQoJ29wZW50eXBlJyk7XG4gIGZvbnQtd2VpZ2h0OiA2MDA7XG4gIGZvbnQtc3R5bGU6IG5vcm1hbDtcbn1cbiJdLCJzb3VyY2VSb290IjoiIn0= */</style>
+
+    <!-- شاشة البداية -->
+    <div class="splash-screen hidden" id="splashScreen">
+        <div class="logo-container">
+            <a href="https://ibb.co/4g0DgQwr"><img src="https://i.ibb.co/Dgj6gqP2/6046244218608487182.jpg" alt="6046244218608487182" border="0"></a>
+        </div>
+        <h1 class="text-animation" id="splashText">LAFASOO SCRIPT</h1>
+    </div>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div class="login-container fade-in" id="loginContainer" style="display: block;">
+        <div class="profile-circle">
+            <a href="https://ibb.co/4g0DgQwr"><img src="https://i.ibb.co/Dgj6gqP2/6046244218608487182.jpg" alt="6046244218608487182" border="0"></a>
+        </div>
+        <h2 class="app-title" id="appTitle">the  eGELscript</h2>
+        
+        <div class="language-switch">
+            
+            
+        </div>
+        
+        <div class="form-group">
+            <label for="user-id" id="userIdLabel">معرف المستخدم (ID)</label>
+            <input type="number" id="user-id" placeholder="أدخل معرف المستخدم الخاص بك">
+            <div class="hint-message" id="id-hint">الرجاء إدخال id مسجل بالبروموكود</div>
+            <div class="error-message" id="id-error">الرجاء إدخال معرف صحيح</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="user-key" id="keyLabel">مفتاح الدخول (Key)</label>
+            <input type="text" id="user-key" placeholder="أدخل مفتاح الدخول">
+        </div>
+        
+        <div class="promo-section">
+            
+        </div>
+        
+        <button class="enter-btn" id="loginBtn">تسجيل الدخول</button>
+    </div>
+    
+    <!-- صفحة معلومات المستخدم -->
+    <div class="user-info-container fade-in" id="userInfoContainer">
+        <div class="info-message">
+            <span id="confirmationText">الرجاء التأكد من أن <span class="highlight">ID الحساب المستخدم</span> تم إنشاؤه باستخدام البروموكود <span class="highlight">AURADZ</span></span>
+        </div>
+        
+        <h2 style="text-align: center; margin-bottom: 15px;" id="platformTitle">اختر المنصة المستخدمة</h2>
+        
+        <div class="platforms">
+            </div>
+            <div class="platform" data-platform="melbet">
+                <i class="fas fa-coins"></i>
+                <h3>Melbet</h3>
+            </div>
+        </div>
+        
+        <button class="enter-btn" id="enterGameBtn" disabled=""><span id="enterGameText">الدخول لسكربت التفاحة</span></button>
+    
+    
+    <!-- صفحة اللعبة -->
+    <div class="game-container fade-in" id="gameContainer">
+        <div class="game-header">
+            <div class="game-title">Apple of Fortune</div>
+            <div class="user-info">
+                <div class="user-id">ID: <span id="gameUserId">123456789012</span></div>
+                <div class="user-badge">
+                    <i class="fas fa-star"></i>
+                    <span>VIP</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-board" id="gameBoard"><div class="game-row"><div class="multiplier">x6.71</div><div class="circles-container"><div class="circle wood" data-row="0" data-col="0"></div><div class="circle wood" data-row="0" data-col="1"></div><div class="circle wood" data-row="0" data-col="2"></div><div class="circle wood" data-row="0" data-col="3"></div><div class="circle wood" data-row="0" data-col="4"></div></div></div><div class="game-row"><div class="multiplier">x4.02</div><div class="circles-container"><div class="circle wood" data-row="1" data-col="0"></div><div class="circle wood" data-row="1" data-col="1"></div><div class="circle wood" data-row="1" data-col="2"></div><div class="circle wood" data-row="1" data-col="3"></div><div class="circle wood" data-row="1" data-col="4"></div></div></div><div class="game-row"><div class="multiplier">x2.41</div><div class="circles-container"><div class="circle wood" data-row="2" data-col="0"></div><div class="circle wood" data-row="2" data-col="1"></div><div class="circle wood" data-row="2" data-col="2"></div><div class="circle wood" data-row="2" data-col="3"></div><div class="circle wood" data-row="2" data-col="4"></div></div></div><div class="game-row"><div class="multiplier">x1.93</div><div class="circles-container"><div class="circle wood" data-row="3" data-col="0"></div><div class="circle wood" data-row="3" data-col="1"></div><div class="circle wood" data-row="3" data-col="2"></div><div class="circle wood" data-row="3" data-col="3"></div><div class="circle wood" data-row="3" data-col="4"></div></div></div><div class="game-row"><div class="multiplier">x1.54</div><div class="circles-container"><div class="circle wood" data-row="4" data-col="0"></div><div class="circle wood" data-row="4" data-col="1"></div><div class="circle wood" data-row="4" data-col="2"></div><div class="circle wood" data-row="4" data-col="3"></div><div class="circle wood" data-row="4" data-col="4"></div></div></div><div class="game-row"><div class="multiplier">x1.23</div><div class="circles-container"><div class="circle wood" data-row="5" data-col="0"></div><div class="circle wood" data-row="5" data-col="1"></div><div class="circle wood" data-row="5" data-col="2"></div><div class="circle wood" data-row="5" data-col="3"></div><div class="circle wood" data-row="5" data-col="4"></div></div></div></div>
+        
+        <div class="controls">
+            <button class="control-btn reset-server" id="resetServerBtn">
+                <i class="fas fa-sync-alt"></i>
+                <span id="resetText">Reset Server</span>
+            </button>
+            <button class="control-btn show-apple" id="showAppleBtn">
+                <i class="fas fa-apple-alt"></i>
+                <span id="showAppleText">Show Apple</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- شاشة التحميل -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-text" id="loadingText">جاري الدخول لسكربت Apple of Fortune</div>
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- إشعار النسخ -->
+    <div class="notification" id="copyNotification">
+        <span id="copyNotifText">تم نسخ البروموكود AURADZ بنجاح!</span>
+    </div>
+    
+    <!-- البار السفلي -->
+    <div class="footer-bar">
+        <a href="https://t.me/maktorino" class="social-link" target="_blank">
+            <i class="fab fa-telegram"></i>
+            <span>Telegram</span>
+        </a>
+        <a href="https://youtube.o" class="social-link" target="_blank">
+            <i class="fab fa-youtube"></i>
+            <span>YouTube</span>
+        </a>
+        <a href="https://www.instagram.com/theeagledz?igsh=NTU3OW1hcXpzMGVp&amp;utm_source=qr" class="social-link" target="_blank">
+            <i class="fab fa-instagram"></i>
+            <span>Instagram</span>
+        </a>
+        <!-- عنصر عرض الدولة الجديد -->
+        <div class="country-display" id="countryDisplay">
+            <i class="fas fa-globe"></i>
+            <span id="countryText">الجزائر</span>
+        </div>
+        <div class="promo-code">
+            <i class="fas fa-tag"></i>
+            <span>tHE EGEL</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // عناصر DOM
+            const splashScreen = document.getElementById('splashScreen');
+            const loginContainer = document.getElementById('loginContainer');
+            const userInfoContainer = document.getElementById('userInfoContainer');
+            const gameContainer = document.getElementById('gameContainer');
+            const loadingScreen = document.getElementById('loadingScreen');
+            const userIdInput = document.getElementById('user-id');
+            const userKeyInput = document.getElementById('user-key');
+            const idError = document.getElementById('id-error');
+            const idHint = document.getElementById('id-hint');
+            const loginBtn = document.getElementById('loginBtn');
+            const copyPromoBtn = document.getElementById('copyPromo');
+            const copyNotification = document.getElementById('copyNotification');
+            const enterGameBtn = document.getElementById('enterGameBtn');
+            const showAppleBtn = document.getElementById('showAppleBtn');
+            const resetServerBtn = document.getElementById('resetServerBtn');
+            const gameBoard = document.getElementById('gameBoard');
+            const gameUserId = document.getElementById('gameUserId');
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const platforms = document.querySelectorAll('.platform');
+            const countryDisplay = document.getElementById('countryDisplay');
+            const countryText = document.getElementById('countryText');
+            
+            // المضاعفات لكل صف
+            const multipliers = [6.71, 4.02, 2.41, 1.93, 1.54, 1.23];
+            
+            // نص الترجمة
+            const translations = {
+                ar: {
+                    splashText: "LAFASOO SCRIPT",
+                    appTitle: "LAFASOO SCRIPT",
+                    userIdLabel: "معرف المستخدم (ID)",
+                    keyLabel: "مفتاح الدخول (Key)",
+                    idHint: "يجب ادخال اي دي صحيح",
+                    idError: "الرجاء إدخال معرف صحيح ",
+                    copyPromoText: "نسخ البروموكود",
+                    loginBtn: "تسجيل الدخول",
+                    confirmationText: "الرجاء التأكد من أن <span class='highlight'>ID الحساب المستخدم</span> تم إنشاؤه باستخدام البروموكود <span class='highlight'>LAFA2026</span>",
+                    platformTitle: "اختر المنصة المستخدمة",
+                    enterGameText: "الدخول لسكربت التفاحة",
+                    resetText: "Reset Server",
+                    showAppleText: "Show Apple",
+                    loadingText: "جاري الدخول لسكربت Apple of Fortune",
+                    copyNotifText: "تم نسخ البروموكود LAFA2026 بنجاح!",
+                    countryLoading: "جاري التحديد...",
+                    countryError: "غير محدد"
+                },
+                en: {
+                    splashText: "LAFASOO SCRIPT",
+                    appTitle: "LAFASOO SCRIPT",
+                    userIdLabel: "User ID",
+                    keyLabel: "Access Key",
+                    idHint: "ID must be 9 to 14 digits",
+                    idError: "Please enter a valid ID (9-14 digits)",
+                    copyPromoText: "Copy Promocode",
+                    loginBtn: "Login",
+                    confirmationText: "Please make sure that the <span class='highlight'>User ID</span> was created using the promocode <span class='highlight'>LAFA2026</span>",
+                    platformTitle: "Select Your Platform",
+                    enterGameText: "Enter Apple Script",
+                    resetText: "Reset Server",
+                    showAppleText: "Show Apple",
+                    loadingText: "Entering Apple of Fortune Script",
+                    copyNotifText: "Promocode LAFA2026 copied successfully!",
+                    countryLoading: "Detecting...",
+                    countryError: "Unknown"
+                }
+            };
+            
+            // اللغة الحالية
+            let currentLang = 'ar';
+            
+            // قاعدة بيانات الدول (كبديل للـ API)
+            const countryDatabase = {
+                ar: {
+                    'US': 'الولايات المتحدة',
+                    'EG': 'مصر',
+                    'SA': 'السعودية',
+                    'AE': 'الإمارات',
+                    'QA': 'قطر',
+                    'KW': 'الكويت',
+                    'BH': 'البحرين',
+                    'OM': 'عمان',
+                    'JO': 'الأردن',
+                    'LB': 'لبنان',
+                    'SY': 'سوريا',
+                    'IQ': 'العراق',
+                    'YE': 'اليمن',
+                    'LY': 'ليبيا',
+                    'TN': 'تونس',
+                    'DZ': 'الجزائر',
+                    'MA': 'المغرب',
+                    'SD': 'السودان',
+                    'SO': 'الصومال',
+                    'DJ': 'جيبوتي',
+                    'KM': 'جزر القمر',
+                    'MR': 'موريتانيا',
+                    'PS': 'فلسطين',
+                    'GB': 'المملكة المتحدة',
+                    'FR': 'فرنسا',
+                    'DE': 'ألمانيا',
+                    'IT': 'إيطاليا',
+                    'ES': 'إسبانيا',
+                    'CA': 'كندا',
+                    'AU': 'أستراليا',
+                    'JP': 'اليابان',
+                    'CN': 'الصين',
+                    'IN': 'الهند',
+                    'BR': 'البرازيل',
+                    'RU': 'روسيا',
+                    'TR': 'تركيا',
+                    'IR': 'إيران',
+                    'PK': 'باكستان',
+                    'BD': 'بنغلاديش',
+                    'ID': 'إندونيسيا',
+                    'MY': 'ماليزيا',
+                    'TH': 'تايلاند',
+                    'VN': 'فيتنام',
+                    'PH': 'الفلبين',
+                    'SG': 'سنغافورة',
+                    'KR': 'كوريا الجنوبية',
+                    'TW': 'تايوان',
+                    'HK': 'هونغ كونغ',
+                    'MX': 'المكسيك',
+                    'AR': 'الأرجنتين',
+                    'CL': 'تشيلي',
+                    'CO': 'كولومبيا',
+                    'PE': 'بيرو',
+                    'VE': 'فنزويلا',
+                    'ZA': 'جنوب أفريقيا',
+                    'NG': 'نيجيريا',
+                    'KE': 'كينيا',
+                    'ET': 'إثيوبيا',
+                    'GH': 'غانا',
+                    'UG': 'أوغندا',
+                    'TZ': 'تنزانيا',
+                    'ZW': 'زيمبابوي',
+                    'ZM': 'زامبيا',
+                    'MW': 'مالاوي',
+                    'MZ': 'موزمبيق',
+                    'BW': 'بوتسوانا',
+                    'NA': 'ناميبيا',
+                    'SZ': 'إسواتيني',
+                    'LS': 'ليسوتو'
+                },
+                en: {
+                    'US': 'United States',
+                    'EG': 'Egypt',
+                    'SA': 'Saudi Arabia',
+                    'AE': 'United Arab Emirates',
+                    'QA': 'Qatar',
+                    'KW': 'Kuwait',
+                    'BH': 'Bahrain',
+                    'OM': 'Oman',
+                    'JO': 'Jordan',
+                    'LB': 'Lebanon',
+                    'SY': 'Syria',
+                    'IQ': 'Iraq',
+                    'YE': 'Yemen',
+                    'LY': 'Libya',
+                    'TN': 'Tunisia',
+                    'DZ': 'Algeria',
+                    'MA': 'Morocco',
+                    'SD': 'Sudan',
+                    'SO': 'Somalia',
+                    'DJ': 'Djibouti',
+                    'KM': 'Comoros',
+                    'MR': 'Mauritania',
+                    'PS': 'Palestine',
+                    'GB': 'United Kingdom',
+                    'FR': 'France',
+                    'DE': 'Germany',
+                    'IT': 'Italy',
+                    'ES': 'Spain',
+                    'CA': 'Canada',
+                    'AU': 'Australia',
+                    'JP': 'Japan',
+                    'CN': 'China',
+                    'IN': 'India',
+                    'BR': 'Brazil',
+                    'RU': 'Russia',
+                    'TR': 'Turkey',
+                    'IR': 'Iran',
+                    'PK': 'Pakistan',
+                    'BD': 'Bangladesh',
+                    'ID': 'Indonesia',
+                    'MY': 'Malaysia',
+                    'TH': 'Thailand',
+                    'VN': 'Vietnam',
+                    'PH': 'Philippines',
+                    'SG': 'Singapore',
+                    'KR': 'South Korea',
+                    'TW': 'Taiwan',
+                    'HK': 'Hong Kong',
+                    'MX': 'Mexico',
+                    'AR': 'Argentina',
+                    'CL': 'Chile',
+                    'CO': 'Colombia',
+                    'PE': 'Peru',
+                    'VE': 'Venezuela',
+                    'ZA': 'South Africa',
+                    'NG': 'Nigeria',
+                    'KE': 'Kenya',
+                    'ET': 'Ethiopia',
+                    'GH': 'Ghana',
+                    'UG': 'Uganda',
+                    'TZ': 'Tanzania',
+                    'ZW': 'Zimbabwe',
+                    'ZM': 'Zambia',
+                    'MW': 'Malawi',
+                    'MZ': 'Mozambique',
+                    'BW': 'Botswana',
+                    'NA': 'Namibia',
+                    'SZ': 'Eswatini',
+                    'LS': 'Lesotho'
+                }
+            };
+            
+            // وظيفة تحديد الموقع الجغرافي
+            function detectUserCountry() {
+                countryDisplay.classList.add('loading');
+                countryDisplay.classList.remove('error');
+                countryText.textContent = translations[currentLang].countryLoading;
+                
+                // محاولة استخدام عدة خدمات مختلفة
+                const apis = [
+                    'https://api.country.is/',
+                    'https://ipapi.co/json/',
+                    'https://ipinfo.io/json'
+                ];
+                
+                let apiIndex = 0;
+                
+                function tryNextAPI() {
+                    if (apiIndex >= apis.length) {
+                        // إذا فشلت جميع الخدمات، استخدم التوقيت المحلي كبديل
+                        detectCountryByTimezone();
+                        return;
+                    }
+                    
+                    const currentAPI = apis[apiIndex];
+                    apiIndex++;
+                    
+                    fetch(currentAPI)
+                        .then(response => response.json())
+                        .then(data => {
+                            countryDisplay.classList.remove('loading');
+                            
+                            let countryCode = null;
+                            let countryName = null;
+                            
+                            // معالجة استجابات مختلفة حسب الـ API
+                            if (data.country) {
+                                if (data.country.length === 2) {
+                                    countryCode = data.country;
+                                } else {
+                                    countryName = data.country;
+                                }
+                            } else if (data.country_code) {
+                                countryCode = data.country_code;
+                            } else if (data.countryCode) {
+                                countryCode = data.countryCode;
+                            }
+                            
+                            // إذا حصلنا على رمز الدولة، ابحث عن الاسم في قاعدة البيانات
+                            if (countryCode && countryDatabase[currentLang][countryCode]) {
+                                countryName = countryDatabase[currentLang][countryCode];
+                            }
+                            
+                            if (countryName) {
+                                countryText.textContent = countryName;
+                            } else {
+                                throw new Error('Country not found');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error with API', currentAPI, ':', error);
+                            tryNextAPI();
+                        });
+                }
+                
+                tryNextAPI();
+            }
+            
+            // وظيفة تحديد الدولة بناءً على التوقيت المحلي (كبديل)
+            function detectCountryByTimezone() {
+                try {
+                    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                    let countryName = translations[currentLang].countryError;
+                    
+                    // تخمين الدولة بناءً على المنطقة الزمنية
+                    const timezoneToCountry = {
+                        'America/New_York': currentLang === 'ar' ? 'الولايات المتحدة' : 'United States',
+                        'America/Los_Angeles': currentLang === 'ar' ? 'الولايات المتحدة' : 'United States',
+                        'America/Chicago': currentLang === 'ar' ? 'الولايات المتحدة' : 'United States',
+                        'America/Denver': currentLang === 'ar' ? 'الولايات المتحدة' : 'United States',
+                        'Europe/London': currentLang === 'ar' ? 'المملكة المتحدة' : 'United Kingdom',
+                        'Europe/Paris': currentLang === 'ar' ? 'فرنسا' : 'France',
+                        'Europe/Berlin': currentLang === 'ar' ? 'ألمانيا' : 'Germany',
+                        'Europe/Rome': currentLang === 'ar' ? 'إيطاليا' : 'Italy',
+                        'Europe/Madrid': currentLang === 'ar' ? 'إسبانيا' : 'Spain',
+                        'Asia/Dubai': currentLang === 'ar' ? 'الإمارات' : 'United Arab Emirates',
+                        'Asia/Riyadh': currentLang === 'ar' ? 'السعودية' : 'Saudi Arabia',
+                        'Asia/Kuwait': currentLang === 'ar' ? 'الكويت' : 'Kuwait',
+                        'Asia/Qatar': currentLang === 'ar' ? 'قطر' : 'Qatar',
+                        'Asia/Bahrain': currentLang === 'ar' ? 'البحرين' : 'Bahrain',
+                        'Asia/Muscat': currentLang === 'ar' ? 'عمان' : 'Oman',
+                        'Africa/Cairo': currentLang === 'ar' ? 'مصر' : 'Egypt',
+                        'Asia/Amman': currentLang === 'ar' ? 'الأردن' : 'Jordan',
+                        'Asia/Beirut': currentLang === 'ar' ? 'لبنان' : 'Lebanon',
+                        'Asia/Damascus': currentLang === 'ar' ? 'سوريا' : 'Syria',
+                        'Asia/Baghdad': currentLang === 'ar' ? 'العراق' : 'Iraq',
+                        'Asia/Tokyo': currentLang === 'ar' ? 'اليابان' : 'Japan',
+                        'Asia/Shanghai': currentLang === 'ar' ? 'الصين' : 'China',
+                        'Asia/Kolkata': currentLang === 'ar' ? 'الهند' : 'India',
+                        'Australia/Sydney': currentLang === 'ar' ? 'أستراليا' : 'Australia',
+                        'America/Toronto': currentLang === 'ar' ? 'كندا' : 'Canada'
+                    };
+                    
+                    if (timezoneToCountry[timezone]) {
+                        countryName = timezoneToCountry[timezone];
+                    }
+                    
+                    countryDisplay.classList.remove('loading');
+                    countryText.textContent = countryName;
+                    
+                } catch (error) {
+                    console.error('Error detecting timezone:', error);
+                    countryDisplay.classList.remove('loading');
+                    countryDisplay.classList.add('error');
+                    countryText.textContent = translations[currentLang].countryError;
+                }
+            }
+            
+            // وظيفة تغيير اللغة
+            function changeLanguage(lang) {
+                currentLang = lang;
+                const texts = translations[lang];
+                
+                // تحديث النصوص
+                document.getElementById('splashText').textContent = texts.splashText;
+                document.getElementById('appTitle').textContent = texts.appTitle;
+                document.getElementById('userIdLabel').textContent = texts.userIdLabel;
+                document.getElementById('keyLabel').textContent = texts.keyLabel;
+                document.getElementById('id-hint').textContent = texts.idHint;
+                document.getElementById('id-error').textContent = texts.idError;
+                document.getElementById('copyPromoText').textContent = texts.copyPromoText;
+                document.getElementById('loginBtn').textContent = texts.loginBtn;
+                document.getElementById('confirmationText').innerHTML = texts.confirmationText;
+                document.getElementById('platformTitle').textContent = texts.platformTitle;
+                document.getElementById('enterGameText').textContent = texts.enterGameText;
+                document.getElementById('resetText').textContent = texts.resetText;
+                document.getElementById('showAppleText').textContent = texts.showAppleText;
+                document.getElementById('loadingText').textContent = texts.loadingText;
+                document.getElementById('copyNotifText').textContent = texts.copyNotifText;
+                
+                // تحديث اتجاه الصفحة
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                document.documentElement.lang = lang;
+                
+                // إعادة تحديد الموقع الجغرافي باللغة الجديدة
+                detectUserCountry();
+            }
+            
+            // تحديد الموقع الجغرافي عند تحميل الصفحة
+            detectUserCountry();
+            
+            // إخفاء شاشة البداية بعد 3 ثواني
+            setTimeout(() => {
+                splashScreen.classList.add('hidden');
+                setTimeout(() => {
+                    loginContainer.style.display = 'block';
+                }, 800);
+            }, 3000);
+            
+            // التحقق من صحة معرف المستخدم
+            userIdInput.addEventListener('input', function() {
+                const id = this.value;
+                if (id.length >= 9 && id.length <= 14) {
+                    idError.style.display = 'none';
+                    this.style.borderColor = '#10b981';
+                } else {
+                    this.style.borderColor = '#ef4444';
+                }
+            });
+            
+            // تسجيل الدخول
+            loginBtn.addEventListener('click', function() {
+                const id = userIdInput.value;
+                const key = userKeyInput.value;
+                
+                if (id.length < 9 || id.length > 14) {
+                    idError.style.display = 'block';
+                    userIdInput.style.borderColor = '#ef4444';
+                    return;
+                }
+                
+                if (key !== 'LAFA2026') {
+                    idError.textContent = currentLang === 'ar' 
+                        ? 'مفتاح الدخول غير صحيح' 
+                        : 'Invalid access key';
+                    idError.style.display = 'block';
+                    userKeyInput.style.borderColor = '#ef4444';
+                    return;
+                }
+                
+                loginContainer.style.display = 'none';
+                userInfoContainer.style.display = 'block';
+                gameUserId.textContent = id;
+            });
+            
+            // نسخ البروموكود
+            copyPromoBtn.addEventListener('click', function() {
+                navigator.clipboard.writeText('LAFA2026');
+                
+                copyNotification.style.display = 'block';
+                setTimeout(() => {
+                    copyNotification.style.display = 'none';
+                }, 3000);
+            });
+            
+            // اختيار المنصة
+            platforms.forEach(platform => {
+                platform.addEventListener('click', function() {
+                    platforms.forEach(p => p.classList.remove('selected'));
+                    this.classList.add('selected');
+                    enterGameBtn.disabled = false;
+                });
+            });
+            
+            // الدخول للعبة
+            enterGameBtn.addEventListener('click', function() {
+                userInfoContainer.style.display = 'none';
+                loadingScreen.style.display = 'flex';
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    gameContainer.style.display = 'block';
+                    initGameBoard();
+                }, 3000);
+            });
+            
+            // تبديل اللغة
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    langButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    const lang = this.getAttribute('data-lang');
+                    changeLanguage(lang);
+                });
+            });
+            
+            // تهيئة لوحة اللعبة
+            function initGameBoard() {
+                gameBoard.innerHTML = '';
+                
+                multipliers.forEach((multiplier, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'game-row';
+                    
+                    const multiplierEl = document.createElement('div');
+                    multiplierEl.className = 'multiplier';
+                    multiplierEl.textContent = `x${multiplier}`;
+                    
+                    const circlesContainer = document.createElement('div');
+                    circlesContainer.className = 'circles-container';
+                    
+                    for (let i = 0; i < 5; i++) {
+                        const circle = document.createElement('div');
+                        circle.className = 'circle wood';
+                        circle.dataset.row = index;
+                        circle.dataset.col = i;
+                        circlesContainer.appendChild(circle);
+                    }
+                    
+                    row.appendChild(multiplierEl);
+                    row.appendChild(circlesContainer);
+                    gameBoard.appendChild(row);
+                });
+            }
+            
+            // إظهار التفاحة
+            showAppleBtn.addEventListener('click', function() {
+                const loadingText = document.querySelector('.loading-text');
+                loadingText.textContent = currentLang === 'ar' 
+                    ? "جاري الاتصال بالسيرفر..." 
+                    : "Connecting to server...";
+                loadingScreen.style.display = 'flex';
+                
+                // إعادة تعيين جميع الدوائر إلى الخشب أولاً
+                const allCircles = document.querySelectorAll('.circle');
+                allCircles.forEach(circle => {
+                    circle.className = 'circle wood';
+                });
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    
+                    // إظهار تفاحة عشوائية في كل صف
+                    const rows = document.querySelectorAll('.game-row');
+                    rows.forEach(row => {
+                        const circles = row.querySelectorAll('.circle');
+                        
+                        // إضافة شفافية للدوائر الأخرى
+                        circles.forEach(circle => circle.classList.add('fade'));
+                        
+                        // اختيار دائرة عشوائية لتحويلها إلى تفاحة
+                        const randomIndex = Math.floor(Math.random() * 5);
+                        circles[randomIndex].classList.remove('wood', 'fade');
+                        circles[randomIndex].classList.add('apple');
+                    });
+                }, 4000);
+            });
+            
+            // إعادة تعيين السيرفر
+            resetServerBtn.addEventListener('click', function() {
+                const loadingText = document.querySelector('.loading-text');
+                loadingText.textContent = currentLang === 'ar' 
+                    ? "جاري إعادة تعيين السيرفر..." 
+                    : "Resetting server...";
+                loadingScreen.style.display = 'flex';
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    initGameBoard();
+                }, 3000);
+            });
+            
+            // تهيئة اللوحة عند التحميل
+            initGameBoard();
+        });
+    </script>
+
+</body></html>
